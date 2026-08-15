@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Seed - Clip 2</title>
+<style>
+    * { box-sizing: border-box; }
+    
+    /* ===== RESPONSIVE FULLSCREEN SCENE ===== */
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #dff5ff;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .scene {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: #91dcfa; 
+        border: none;
+        border-radius: 0;
+        animation: scene-fade 0.8s ease-out;
+    }
+
+    .scene * { transform-origin: center; }
+
+    /* --- CINEMATIC MOTION --- */
+    @keyframes scene-fade {
+        from { opacity: 0; transform: scale(1.02); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes cloud-drift {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(15px); }
+        100% { transform: translateX(0); }
+    }
+    @keyframes grass-sway {
+        0%, 100% { transform: rotate(-2deg); }
+        50% { transform: rotate(2deg); }
+    }
+    @keyframes rain-drop {
+        0% { transform: translateY(-30px) rotate(18deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(400px) rotate(18deg); opacity: 0; }
+    }
+    @keyframes ripple-anim {
+        0% { transform: scale(0.8); opacity: 1; }
+        100% { transform: scale(1.5); opacity: 0; }
+    }
+    @keyframes bg-pulse {
+        0%, 100% { background: #8faec2; }
+        50% { background: #718d9f; }
+    }
+
+    .cloud { animation: cloud-drift 12s ease-in-out infinite; }
+    .blade { animation: grass-sway 3s ease-in-out infinite; transform-origin: bottom; }
+    .raindrop { animation: rain-drop 0.8s linear infinite; opacity: 0; }
+    .ripple { animation: ripple-anim 2s ease-out infinite; }
+    body:has(.raindrop) .scene { animation: bg-pulse 8s ease-in-out infinite alternate; }
+
+    /* ========================================
+       SCENE ELEMENTS
+    ======================================== */
+    .caption {
+        position: absolute; top: 24px; left: 24px;
+        max-width: 340px; z-index: 200;
+        background: rgba(255,255,255,0.95);
+        padding: 10px 18px; border: 3px solid #6b9aa5;
+        border-radius: 18px; font-size: 19px; font-weight: bold;
+        color: #48636b; box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+    }
+
+    .cloud { position: absolute; width: 190px; height: 55px; background: #596873; border: 4px solid #45525b; border-radius: 40px; z-index: 15; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: #596873; border: 4px solid #45525b; border-radius: 50%; }
+    .cloud::before { width: 75px; height: 75px; left: 25px; bottom: 18px; }
+    .cloud::after { width: 90px; height: 90px; right: 25px; bottom: 10px; }
+    .cloud1 { top: 75px; left: 120px; }
+    .cloud2 { top: 115px; left: 380px; transform: scale(0.85); }
+    .cloud3 { top: 65px; right: 60px; transform: scale(0.72); }
+
+    .cloud-small { position: absolute; width: 115px; height: 35px; background: #687782; border-radius: 30px; z-index: 16; }
+    .cloud-small::before { content: ""; position: absolute; width: 48px; height: 48px; left: 20px; bottom: 8px; background: #687782; border-radius: 50%; }
+    .cloud-small::after { content: ""; position: absolute; width: 58px; height: 58px; right: 15px; bottom: 5px; background: #687782; border-radius: 50%; }
+
+    .raindrop { position: absolute; width: 7px; height: 30px; background: #4e9dcc; border: 2px solid #327da9; border-radius: 10px; transform: rotate(18deg); z-index: 20; opacity: 0; }
+    .rain-small { height: 22px; width: 6px; }
+    .rain-long { height: 38px; width: 8px; }
+    
+    .r1 { left: 2vw; top: 150px; } .r2 { left: 5vw; top: 205px; } .r3 { left: 8vw; top: 50px; } .r4 { left: 12vw; top: 245px; }
+    .r5 { left: 15vw; top: 185px; } .r6 { left: 18vw; top: 90px; } .r7 { left: 22vw; top: 275px; } .r8 { left: 25vw; top: 110px; }
+    .r9 { left: 28vw; top: 190px; } .r10 { left: 32vw; top: 245px; } .r11 { left: 35vw; top: 60px; } .r12 { left: 38vw; top: 165px; }
+    .r13 { left: 42vw; top: 270px; } .r14 { left: 45vw; top: 130px; } .r15 { left: 48vw; top: 195px; } .r16 { left: 52vw; top: 235px; }
+    .r17 { left: 55vw; top: 80px; } .r18 { left: 58vw; top: 155px; } .r19 { left: 62vw; top: 245px; } .r20 { left: 65vw; top: 100px; }
+    .r21 { left: 68vw; top: 180px; } .r22 { left: 72vw; top: 255px; } .r23 { left: 75vw; top: 70px; } .r24 { left: 78vw; top: 280px; }
+    .r25 { left: 82vw; top: 140px; } .r26 { left: 85vw; top: 300px; } .r27 { left: 88vw; top: 90px; } .r28 { left: 92vw; top: 300px; }
+    .r29 { left: 95vw; top: 170px; } .r30 { left: 98vw; top: 290px; } .r31 { left: 10vw; top: 120px; } .r32 { left: 20vw; top: 210px; }
+    .r33 { left: 30vw; top: 80px; } .r34 { left: 40vw; top: 260px; } .r35 { left: 50vw; top: 140px; } .r36 { left: 60vw; top: 220px; }
+    .r37 { left: 70vw; top: 90px; } .r38 { left: 80vw; top: 270px; } .r39 { left: 90vw; top: 150px; } .r40 { left: 96vw; top: 230px; }
+
+    .soil { position: absolute; left: 0; bottom: 0; width: 100%; height: 265px; background: #89532f; z-index: 2; border: none;}
+    .soil::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 18px; background: #704325; }
+    .soil::after { content: ""; position: absolute; top: 18px; left: 0; width: 100%; height: 8px; background: rgba(48, 88, 90, 0.28); }
+
+    .grass { position: absolute; left: 0; bottom: 260px; width: 100%; height: 55px; background: #61bd4b; border-top: 5px solid #398e3b; z-index: 20; }
+    .grass::after { content: ""; position: absolute; left: 0; bottom: 8px; width: 100%; height: 8px; background: rgba(90, 155, 90, 0.45); }
+
+    .blade { position: absolute; bottom: 43px; width: 8px; height: 27px; background: #398e3b; border-radius: 8px 8px 0 0; }
+    .blade1 { left: 5vw; transform: rotate(-25deg); } 
+    .blade2 { left: 10vw; height: 32px; transform: rotate(20deg); } 
+    .blade3 { left: 15vw; transform: rotate(-18deg); } 
+    .blade4 { left: 20vw; height: 31px; transform: rotate(23deg); } 
+    .blade5 { left: 25vw; transform: rotate(-20deg); } 
+    .blade6 { left: 30vw; height: 32px; transform: rotate(20deg); } 
+    .blade7 { left: 35vw; transform: rotate(-23deg); } 
+    .blade8 { left: 40vw; height: 31px; transform: rotate(18deg); } 
+    .blade9 { left: 45vw; transform: rotate(-20deg); } 
+    .blade10 { left: 50vw; height: 30px; transform: rotate(22deg); }
+    .blade11 { left: 55vw; transform: rotate(-15deg); } 
+    .blade12 { left: 60vw; height: 33px; transform: rotate(19deg); } 
+    .blade13 { left: 65vw; transform: rotate(-22deg); } 
+    .blade14 { left: 70vw; height: 29px; transform: rotate(24deg); } 
+    .blade15 { left: 75vw; transform: rotate(-18deg); } 
+    .blade16 { left: 80vw; height: 34px; transform: rotate(16deg); } 
+    .blade17 { left: 85vw; transform: rotate(-21deg); } 
+    .blade18 { left: 90vw; height: 30px; transform: rotate(25deg); } 
+    .blade19 { left: 95vw; transform: rotate(-19deg); } 
+    .blade20 { left: 98vw; height: 32px; transform: rotate(21deg); }
+
+    .puddle { position: absolute; width: 80px; height: 18px; background: #4e9dcc; border: 3px solid #327da9; border-radius: 50%; z-index: 12; }
+    .puddle1 { left: 15vw; bottom: 270px; } 
+    .puddle2 { left: 45vw; bottom: 269px; width: 95px; } 
+    .puddle3 { left: 75vw; bottom: 270px; width: 65px; }
+    .puddle4 { left: 88vw; bottom: 268px; width: 50px; }
+
+    .ripple { position: absolute; width: 35px; height: 10px; border: 3px solid #4e9dcc; border-radius: 50%; z-index: 13; }
+    .ripple1 { left: 18vw; bottom: 270px; } 
+    .ripple2 { left: 48vw; bottom: 268px; width: 42px; } 
+    .ripple3 { left: 77vw; bottom: 270px; }
+    .ripple4 { left: 89vw; bottom: 269px; width: 30px; }
+
+    .ripple { position: absolute; width: 35px; height: 10px; border: 3px solid #4e9dcc; border-radius: 50%; z-index: 13; }
+    .ripple1 { left: 180px; bottom: 270px; } .ripple2 { left: 550px; bottom: 268px; width: 42px; } .ripple3 { right: 190px; bottom: 270px; }
+
+    .dirt { position: absolute; background: #5e3822; border-radius: 50%; z-index: 3; }
+    .dirt1 { width: 15px; height: 10px; left: 80px; top: 45px; } .dirt2 { width: 22px; height: 13px; left: 190px; top: 90px; } .dirt3 { width: 12px; height: 12px; left: 315px; top: 45px; } .dirt4 { width: 24px; height: 13px; right: 180px; top: 75px; } .dirt5 { width: 13px; height: 13px; right: 65px; top: 130px; } .dirt6 { width: 18px; height: 12px; left: 125px; bottom: 55px; } .dirt7 { width: 13px; height: 13px; right: 300px; bottom: 65px; } .dirt8 { width: 25px; height: 14px; right: 100px; bottom: 30px; } .dirt9 { width: 11px; height: 11px; left: 465px; bottom: 35px; }
+
+    .soil-line { position: absolute; height: 4px; background: #6b4025; border-radius: 10px; opacity: 0.7; z-index: 3; }
+    .line1 { width: 75px; left: 45px; top: 145px; transform: rotate(4deg); } .line2 { width: 100px; right: 60px; top: 170px; transform: rotate(-5deg); } .line3 { width: 65px; left: 270px; bottom: 30px; transform: rotate(-3deg); } .line4 { width: 90px; right: 350px; bottom: 90px; transform: rotate(5deg); }
+
+    .water-path { position: absolute; width: 18px; height: 72px; left: 50%; top: 34px; transform: translateX(-50%); background: rgba(66, 146, 190, 0.35); border-radius: 50%; z-index: 4; }
+    .water-dot { position: absolute; width: 8px; height: 12px; background: #4e9dcc; border-radius: 50%; z-index: 4; }
+    .water-dot1 { left: calc(50% - 30px); top: 50px; } .water-dot2 { left: calc(50% + 24px); top: 75px; } .water-dot3 { left: calc(50% - 38px); top: 105px; }
+    .seed-water { position: absolute; width: 13px; height: 18px; left: 50%; top: 40%; transform: translateX(-50%) rotate(10deg); background: #4e9dcc; border-radius: 60%; z-index: 7; }
+
+    .seed { position: absolute; width: 42px; height: 58px; left: 50%; top: 53%; transform: translate(-50%, -50%) rotate(25deg); background: #b9783d; border: 4px solid #663b21; border-radius: 55% 45% 50% 50%; z-index: 6; top: 80px;}
+    .seed::before { content: ""; position: absolute; width: 8px; height: 20px; left: 9px; top: 10px; background: #d99a5a; border-radius: 50%; transform: rotate(-8deg); }
+    .seed::after { content: ""; position: absolute; width: 5px; height: 5px; left: 13px; top: 8px; background: #f1c184; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="scene">
+    <div class="caption">One day, the rain came down and gave the little seed a drink.</div>
+    
+    <div class="cloud cloud1"></div><div class="cloud cloud2"></div><div class="cloud cloud3"></div>
+    <div class="cloud-small" style="left: 270px; top: 105px;"></div>
+    <div class="cloud-small" style="right: 190px; top: 135px;"></div>
+    
+    <!-- RAIN DROPS -->
+    <div class="raindrop rain-long r1"></div><div class="raindrop rain-small r2"></div><div class="raindrop rain-long r3"></div><div class="raindrop rain-small r4"></div>
+    <div class="raindrop rain-long r5"></div><div class="raindrop rain-small r6"></div><div class="raindrop rain-long r7"></div><div class="raindrop rain-small r8"></div>
+    <div class="raindrop rain-long r9"></div><div class="raindrop rain-small r10"></div><div class="raindrop rain-long r11"></div><div class="raindrop rain-small r12"></div>
+    <div class="raindrop rain-long r13"></div><div class="raindrop rain-small r14"></div><div class="raindrop rain-long r15"></div><div class="raindrop rain-small r16"></div>
+    <div class="raindrop rain-long r17"></div><div class="raindrop rain-small r18"></div><div class="raindrop rain-long r19"></div><div class="raindrop rain-small r20"></div>
+    <div class="raindrop rain-long r21"></div><div class="raindrop rain-small r22"></div><div class="raindrop rain-long r23"></div><div class="raindrop rain-small r24"></div>
+    <div class="raindrop rain-long r25"></div><div class="raindrop rain-small r26"></div><div class="raindrop rain-long r27"></div><div class="raindrop rain-small r28"></div>
+    <div class="raindrop rain-long r29"></div><div class="raindrop rain-small r30"></div><div class="raindrop rain-long r31"></div><div class="raindrop rain-small r32"></div>
+    <div class="raindrop rain-long r33"></div><div class="raindrop rain-small r34"></div><div class="raindrop rain-long r35"></div><div class="raindrop rain-small r36"></div>
+    <div class="raindrop rain-long r37"></div><div class="raindrop rain-small r38"></div><div class="raindrop rain-long r39"></div><div class="raindrop rain-small r40"></div>
+    
+    <!-- PUDDLES -->
+    <div class="puddle puddle1"></div><div class="puddle puddle2"></div><div class="puddle puddle3"></div><div class="puddle puddle4"></div>
+    <div class="ripple ripple1"></div><div class="ripple ripple2"></div><div class="ripple ripple3"></div><div class="ripple ripple4"></div>
+    <div class="soil">
+        <div class="dirt dirt1"></div><div class="dirt dirt2"></div><div class="dirt dirt3"></div><div class="dirt dirt4"></div><div class="dirt dirt5"></div><div class="dirt dirt6"></div><div class="dirt dirt7"></div><div class="dirt dirt8"></div><div class="dirt dirt9"></div>
+        <div class="soil-line line1"></div><div class="soil-line line2"></div><div class="soil-line line3"></div><div class="soil-line line4"></div>
+        <div class="water-path"></div><div class="water-dot water-dot1"></div><div class="water-dot water-dot2"></div><div class="water-dot water-dot3"></div>
+        <div class="seed-water"></div>
+        <div class="seed"></div>
+    </div>
+    
+    <div class="grass">
+        <div class="blade blade1"></div><div class="blade blade2"></div><div class="blade blade3"></div><div class="blade blade4"></div><div class="blade blade5"></div>
+        <div class="blade blade6"></div><div class="blade blade7"></div><div class="blade blade8"></div><div class="blade blade9"></div><div class="blade blade10"></div>
+        <div class="blade blade11"></div><div class="blade blade12"></div><div class="blade blade13"></div><div class="blade blade14"></div><div class="blade blade15"></div>
+        <div class="blade blade16"></div><div class="blade blade17"></div><div class="blade blade18"></div><div class="blade blade19"></div><div class="blade blade20"></div>
+    </div>
+    
+    <div class="puddle puddle1"></div><div class="puddle puddle2"></div><div class="puddle puddle3"></div>
+    <div class="ripple ripple1"></div><div class="ripple ripple2"></div><div class="ripple ripple3"></div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('.raindrop').forEach(drop => {
+            drop.style.animationDelay = `${Math.random() * 2}s`;
+            drop.style.animationDuration = `${0.7 + Math.random() * 0.4}s`;
+        });
+        document.querySelectorAll('.ripple').forEach(ripple => {
+            ripple.style.animationDelay = `${Math.random() * 2}s`;
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Little Seed — Fullscreen Film</title>
+  <style>
+    /* ===== FULLSCREEN FILM ===== */
+    html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+    }
+
+    #film {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+    }
+
+    .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        pointer-events: none;
+    }
+
+    .clip.active {
+        opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div id="film">
+  <iframe src="clip1.html" class="clip active"></iframe>
+  <iframe src="clip2.html" class="clip"></iframe>
+  <iframe src="clip3.html" class="clip"></iframe>
+  <iframe src="clip4.html" class="clip"></iframe>
+  <iframe src="clip5.html" class="clip"></iframe>
+  <iframe src="clip6.html" class="clip"></iframe>
+</div>
+
+<script>
+    /* ===== AUTOMATIC FILM PLAYBACK ===== */
+    const clips = document.querySelectorAll('.clip');
+    let current = 0;
+
+    function showNextClip() {
+        // Hide the current clip
+        clips[current].classList.remove('active');
+        
+        // Move to the next clip
+        current = (current + 1) % clips.length;
+        
+        // Reset iframe source to restart animations
+        clips[current].src = clips[current].src;
+        clips[current].classList.add('active');
+
+        // Check if the newly active clip is Clip 6 (index 5)
+        let duration = 5000; // Default to 5 seconds
+        if (current === 5) {
+            duration = 10000; // Change to 10 seconds for Clip 6
+        }
+
+        // Schedule the next transition
+        setTimeout(showNextClip, duration);
+    }
+
+    // Start the playback loop (first clip plays for 5 seconds)
+    setTimeout(showNextClip, 5000);
+</script>
+</body>
+</html>

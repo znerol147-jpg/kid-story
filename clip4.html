@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Plant - Clip 4</title>
+<style>
+    * { box-sizing: border-box; }
+    
+    /* ===== RESPONSIVE FULLSCREEN SCENE ===== */
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #dff5ff;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .scene {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: #91dcfa; 
+        border: none;
+        border-radius: 0;
+        animation: scene-fade 0.8s ease-out;
+    }
+
+    .scene * { transform-origin: center; }
+
+    /* --- CINEMATIC MOTION --- */
+    @keyframes scene-fade {
+        from { opacity: 0; transform: scale(1.02); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes cloud-drift {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(15px); }
+        100% { transform: translateX(0); }
+    }
+    @keyframes grass-sway {
+        0%, 100% { transform: rotate(-2deg); }
+        50% { transform: rotate(2deg); }
+    }
+    @keyframes sway-plant {
+        0% { transform: translateX(-50%) rotate(-3deg) scale(0.65); }
+        100% { transform: translateX(-50%) rotate(3deg) scale(0.65); }
+    }
+    @keyframes sparkle {
+        0%, 100% { opacity: 0.5; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .cloud { animation: cloud-drift 12s ease-in-out infinite; }
+    .blade { animation: grass-sway 3s ease-in-out infinite; transform-origin: bottom; }
+    .plant { animation: sway-plant 6s ease-in-out infinite alternate; transform-origin: bottom center; }
+    .leaf-drop { animation: sparkle 2.5s ease-in-out infinite alternate; }
+
+    /* ========================================
+       SCENE ELEMENTS
+    ======================================== */
+    .caption {
+        position: absolute; top: 24px; left: 24px;
+        max-width: 340px; z-index: 200;
+        background: rgba(255,255,255,0.95);
+        padding: 10px 18px; border: 3px solid #6b9aa5;
+        border-radius: 18px; font-size: 19px; font-weight: bold;
+        color: #48636b; box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+    }
+
+    .sun { position: absolute; width: 92px; height: 92px; right: 55px; top: 42px; background: #ffd84d; border: 5px solid #e5a72d; border-radius: 50%; box-shadow: 0 5px 0 rgba(0,0,0,0.08); z-index: 5; }
+    .ray { position: absolute; width: 8px; height: 27px; right: 95px; top: 20px; background: #f5bd35; border-radius: 10px; transform-origin: 50% 68px; z-index: 4; }
+    .ray1 { transform: rotate(0deg); } .ray2 { transform: rotate(45deg); } .ray3 { transform: rotate(90deg); } .ray4 { transform: rotate(135deg); } .ray5 { transform: rotate(180deg); } .ray6 { transform: rotate(225deg); } .ray7 { transform: rotate(270deg); } .ray8 { transform: rotate(315deg); }
+
+    .cloud { position: absolute; width: 145px; height: 43px; background: white; border-radius: 30px; z-index: 7; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: white; border-radius: 50%; }
+    .cloud::before { width: 58px; height: 58px; left: 18px; bottom: 10px; } 
+    .cloud::after { width: 70px; height: 70px; right: 17px; bottom: 5px; }
+    
+    .cloud1 { left: 10vw; top: 75px; } 
+    .cloud2 { left: 28vw; top: 120px; transform: scale(0.75); } 
+    .cloud3 { left: 45vw; top: 60px; transform: scale(0.6); } 
+    .cloud4 { left: 65vw; top: 140px; transform: scale(0.85); }
+    .cloud5 { left: 82vw; top: 85px; transform: scale(0.7); }
+    .cloud6 { left: 92vw; top: 115px; transform: scale(0.5); }
+    .soil { position: absolute; left: 0; bottom: 0; width: 100%; height: 265px; background: #89532f; z-index: 2; border: none;}
+    .soil::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 18px; background: #704325; }
+
+    .grass { position: absolute; left: 0; bottom: 260px; width: 100%; height: 55px; background: #61bd4b; border-top: 5px solid #398e3b; z-index: 20; }
+    .blade { position: absolute; bottom: 43px; width: 8px; height: 27px; background: #398e3b; border-radius: 8px 8px 0 0; }
+    .blade1 { left: 5vw; transform: rotate(-25deg); } 
+    .blade2 { left: 10vw; height: 32px; transform: rotate(20deg); } 
+    .blade3 { left: 15vw; transform: rotate(-18deg); } 
+    .blade4 { left: 20vw; height: 31px; transform: rotate(23deg); } 
+    .blade5 { left: 25vw; transform: rotate(-20deg); } 
+    .blade6 { left: 30vw; height: 32px; transform: rotate(20deg); } 
+    .blade7 { left: 35vw; transform: rotate(-23deg); } 
+    .blade8 { left: 40vw; height: 31px; transform: rotate(18deg); } 
+    .blade9 { left: 45vw; transform: rotate(-20deg); } 
+    .blade10 { left: 50vw; height: 30px; transform: rotate(22deg); }
+    .blade11 { left: 55vw; transform: rotate(-15deg); } 
+    .blade12 { left: 60vw; height: 33px; transform: rotate(19deg); } 
+    .blade13 { left: 65vw; transform: rotate(-22deg); } 
+    .blade14 { left: 70vw; height: 29px; transform: rotate(24deg); } 
+    .blade15 { left: 75vw; transform: rotate(-18deg); } 
+    .blade16 { left: 80vw; height: 34px; transform: rotate(16deg); } 
+    .blade17 { left: 85vw; transform: rotate(-21deg); } 
+    .blade18 { left: 90vw; height: 30px; transform: rotate(25deg); } 
+    .blade19 { left: 95vw; transform: rotate(-19deg); } 
+    .blade20 { left: 98vw; height: 32px; transform: rotate(21deg); }
+
+    .dirt { position: absolute; background: #633a22; border-radius: 50%; z-index: 3; }
+    .dirt1 { width: 15px; height: 10px; left: 8vw; top: 48px; } 
+    .dirt2 { width: 22px; height: 13px; left: 18vw; top: 92px; } 
+    .dirt3 { width: 12px; height: 12px; left: 28vw; top: 45px; } 
+    .dirt4 { width: 24px; height: 13px; left: 38vw; top: 72px; } 
+    .dirt5 { width: 13px; height: 13px; left: 48vw; top: 130px; } 
+    .dirt6 { width: 18px; height: 12px; left: 58vw; bottom: 55px; } 
+    .dirt7 { width: 13px; height: 13px; left: 68vw; bottom: 65px; } 
+    .dirt8 { width: 25px; height: 14px; left: 78vw; bottom: 30px; } 
+    .dirt9 { width: 11px; height: 11px; left: 88vw; bottom: 35px; }
+    .dirt10 { width: 20px; height: 12px; left: 95vw; top: 60px; }
+    .dirt11 { width: 14px; height: 10px; left: 12vw; bottom: 80px; }
+    .dirt12 { width: 18px; height: 14px; left: 35vw; bottom: 40px; }
+    .dirt13 { width: 16px; height: 11px; left: 55vw; top: 50px; }
+    .dirt14 { width: 22px; height: 12px; left: 75vw; top: 90px; }
+    .dirt15 { width: 14px; height: 14px; left: 85vw; top: 110px; }
+    
+    .rock { position: absolute; background: #765039; border-radius: 45% 55% 50% 40%; z-index: 3;}
+    .rock1 { width: 27px; height: 16px; left: 70px; bottom: 90px; transform: rotate(-10deg); } .rock2 { width: 22px; height: 14px; right: 240px; bottom: 45px; transform: rotate(12deg); } .rock3 { width: 30px; height: 17px; right: 55px; bottom: 105px; transform: rotate(-8deg); }
+
+    .soil-line { position: absolute; height: 4px; background: #6d4025; border-radius: 10px; opacity: 0.7; z-index: 3;}
+    .line1 { width: 75px; left: 10vw; top: 145px; transform: rotate(4deg); } 
+    .line2 { width: 100px; left: 30vw; top: 170px; transform: rotate(-5deg); } 
+    .line3 { width: 65px; left: 50vw; bottom: 30px; transform: rotate(-3deg); } 
+    .line4 { width: 90px; left: 70vw; bottom: 90px; transform: rotate(5deg); }
+    .line5 { width: 80px; left: 85vw; top: 150px; transform: rotate(3deg); } 
+    .line6 { width: 110px; left: 20vw; bottom: 50px; transform: rotate(-4deg); }
+
+    .plant { position: absolute; left: 50%; bottom: 255px; width: 22px; height: 190px; z-index: 30; }
+    .stem { position: absolute; left: 50%; bottom: 0; width: 18px; height: 185px; transform: translateX(-50%); background: #4caa3e; border: 4px solid #327d32; border-radius: 50%; }
+    .leaf { position: absolute; background: #59b94b; border: 4px solid #327d32; z-index: 32; }
+    .leaf-left1 { width: 90px; height: 47px; left: -75px; bottom: 55px; border-radius: 100% 0 100% 0; transform: rotate(-20deg); }
+    .leaf-right1 { width: 95px; height: 50px; right: -78px; bottom: 75px; border-radius: 0 100% 0 100%; transform: rotate(20deg); }
+    .leaf-left2 { width: 82px; height: 45px; left: -65px; bottom: 105px; border-radius: 100% 0 100% 0; transform: rotate(-30deg); }
+    .leaf-right2 { width: 86px; height: 46px; right: -70px; bottom: 125px; border-radius: 0 100% 0 100%; transform: rotate(30deg); }
+    .leaf-left3 { width: 75px; height: 40px; left: -55px; bottom: 150px; border-radius: 100% 0 100% 0; transform: rotate(-25deg); }
+    .leaf-right3 { width: 72px; height: 39px; right: -58px; bottom: 158px; border-radius: 0 100% 0 100%; transform: rotate(25deg); }
+    .leaf::after { content: ""; position: absolute; width: 62%; height: 4px; top: 50%; left: 18%; background: #367f34; border-radius: 5px; }
+
+    .leaf-drop { position: absolute; width: 8px; height: 13px; background: #65bde0; border: 2px solid #398eaf; border-radius: 60%; z-index: 40; }
+    .leaf-drop1 { left: -30px; bottom: 119px; transform: rotate(15deg); }
+    .leaf-drop2 { right: -35px; bottom: 96px; transform: rotate(-15deg); }
+
+    .flower-bud { position: absolute; left: 50%; bottom: 178px; width: 32px; height: 43px; transform: translateX(-50%); background: #e87991; border: 4px solid #a84761; border-radius: 55% 55% 45% 45%; z-index: 40; }
+    .flower-bud::before { content: ""; position: absolute; width: 4px; height: 27px; left: 50%; top: 6px; transform: translateX(-50%); background: #c75a75; border-radius: 5px; }
+    .flower-bud::after { content: ""; position: absolute; width: 25px; height: 13px; left: 50%; bottom: -7px; transform: translateX(-50%); background: #4caa3e; border: 3px solid #327d32; border-radius: 50% 50% 20% 20%; }
+
+    .background-flower { position: absolute; width: 10px; height: 10px; background: #f5d96b; border-radius: 50%; z-index: 24; }
+    .background-flower::before, .background-flower::after { content: ""; position: absolute; width: 9px; height: 9px; background: #f5d96b; border-radius: 50%; }
+    .background-flower::before { left: -7px; top: 2px; } .background-flower::after { left: 7px; top: 2px; }
+    .flower1 { left: 115px; bottom: 305px; } .flower2 { right: 150px; bottom: 310px; }
+
+    .back-grass { position: absolute; width: 7px; height: 25px; background: #44963b; border-radius: 8px 8px 0 0; z-index: 21; }
+    .back1 { left: 105px; bottom: 300px; transform: rotate(-25deg); } .back2 { left: 140px; bottom: 300px; transform: rotate(20deg); } .back3 { right: 125px; bottom: 300px; transform: rotate(-20deg); } .back4 { right: 160px; bottom: 300px; transform: rotate(25deg); }
+</style>
+</head>
+<body>
+<div class="scene">
+    <div class="caption">Day by day, the little plant grew taller and stronger. Soon, something special would bloom.</div>
+    
+    <div class="sun"></div>
+    <div class="ray ray1"></div><div class="ray ray2"></div><div class="ray ray3"></div><div class="ray ray4"></div><div class="ray ray5"></div><div class="ray ray6"></div><div class="ray ray7"></div><div class="ray ray8"></div>
+    
+    <div class="cloud cloud1"></div><div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div><div class="cloud cloud4"></div>
+    <div class="cloud cloud5"></div><div class="cloud cloud6"></div>
+    
+    <div class="background-flower flower1"></div><div class="background-flower flower2"></div>
+    <div class="back-grass back1"></div><div class="back-grass back2"></div><div class="back-grass back3"></div><div class="back-grass back4"></div>
+    
+    <div class="soil">
+        <div class="dirt dirt1"></div><div class="dirt dirt2"></div><div class="dirt dirt3"></div><div class="dirt dirt4"></div><div class="dirt dirt5"></div>
+        <div class="dirt dirt6"></div><div class="dirt dirt7"></div><div class="dirt dirt8"></div><div class="dirt dirt9"></div><div class="dirt dirt10"></div>
+        <div class="dirt dirt11"></div><div class="dirt dirt12"></div><div class="dirt dirt13"></div><div class="dirt dirt14"></div><div class="dirt dirt15"></div>
+        
+        <div class="soil-line line1"></div><div class="soil-line line2"></div><div class="soil-line line3"></div>
+        <div class="soil-line line4"></div><div class="soil-line line5"></div><div class="soil-line line6"></div>
+    </div>
+    
+    <div class="plant">
+        <div class="stem"></div>
+        <div class="leaf leaf-left1"></div><div class="leaf leaf-right1"></div>
+        <div class="leaf leaf-left2"></div><div class="leaf leaf-right2"></div>
+        <div class="leaf leaf-left3"></div><div class="leaf leaf-right3"></div>
+        <div class="leaf-drop leaf-drop1"></div><div class="leaf-drop leaf-drop2"></div>
+        <div class="flower-bud"></div>
+    </div>
+    
+    <div class="grass">
+        <div class="blade blade1"></div><div class="blade blade2"></div><div class="blade blade3"></div><div class="blade blade4"></div><div class="blade blade5"></div>
+        <div class="blade blade6"></div><div class="blade blade7"></div><div class="blade blade8"></div><div class="blade blade9"></div><div class="blade blade10"></div>
+        <div class="blade blade11"></div><div class="blade blade12"></div><div class="blade blade13"></div><div class="blade blade14"></div><div class="blade blade15"></div>
+        <div class="blade blade16"></div><div class="blade blade17"></div><div class="blade blade18"></div><div class="blade blade19"></div><div class="blade blade20"></div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const sunRays = document.querySelectorAll('.ray');
+        if (sunRays.length > 0) {
+            let angle = 0;
+            setInterval(() => {
+                angle += 0.15;
+                sunRays.forEach((ray, i) => {
+                    const baseAngle = i * 45;
+                    ray.style.transform = `rotate(${baseAngle + angle}deg)`;
+                });
+            }, 30);
+        }
+        document.querySelectorAll('.plant .leaf').forEach((leaf, i) => {
+            leaf.style.animation = `sway ${3 + Math.random()}s ease-in-out infinite alternate`;
+            leaf.style.animationDelay = `${i * 0.25}s`;
+            leaf.style.transformOrigin = 'bottom center';
+        });
+    });
+</script>
+</body>
+</html>
